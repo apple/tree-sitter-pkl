@@ -9,6 +9,20 @@ A tree-sitter grammar for Pkl.
     # parse some code
     $ ./node_modules/.bin/tree-sitter parse test.pkl
 
+# Parser ABI compatibility
+
+The parser's Tree-sitter language ABI must be supported by the Tree-sitter
+runtime that loads it. To find the ABI of a release, inspect `LANGUAGE_VERSION`
+in `src/parser.c` at that release's tag. For a local checkout, run:
+
+    grep '^#define LANGUAGE_VERSION ' src/parser.c
+
+For example, release [`0.17.0`](https://github.com/apple/tree-sitter-pkl/blob/0.17.0/src/parser.c)
+uses ABI 14 and release [`v0.18.0`](https://github.com/apple/tree-sitter-pkl/blob/v0.18.0/src/parser.c)
+uses ABI 15.
+Check the source for the specific release you use, since the ABI may change
+between releases.
+
 # Tests
 
 Tree sitter comes with its own test framework. Files in `test/corpus/`
